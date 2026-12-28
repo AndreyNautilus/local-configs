@@ -84,7 +84,7 @@ abbr -a -g git_subm_reinit "git submodule update --init"
 abbr -a -g gwl  "git worktree list"
 abbr -a -g gwr  "git worktree remove"
 function abbr_git_worktree_add --description "git worktree add"
-    set INITIAL_REPO_DIR (git worktree list --porcelain 2>/dev/null | sed -n '1s/^worktree //p')
+    set INITIAL_REPO_DIR (__git_parent_worktree_path)
     set DEFAULT_BRANCH (_git_default_branch_name)
     printf "git worktree add -B BRANCH_CURSOR %s_2 %s" $INITIAL_REPO_DIR $DEFAULT_BRANCH
 end
